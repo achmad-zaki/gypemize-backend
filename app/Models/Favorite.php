@@ -9,9 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['user_id', 'campaign_id'])]
 class Favorite extends Model
 {
-    protected $table = 'favorite';
-
-    public $timestamps = false;
+    protected $table = 'campaign_favorites';
 
     /** @return BelongsTo<User, Favorite> */
     public function user(): BelongsTo

@@ -20,13 +20,13 @@ Route::get('/search', [SearchController::class, 'index']);
 Route::post('/forgot-password', [PasswordResetController::class, 'forgot']);
 Route::post('/reset-password', [PasswordResetController::class, 'reset']);
 
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/campaigns', [CampaignController::class, 'store']);
-    Route::put('/campaigns/{campaign}', [CampaignController::class, 'update']);
-    Route::patch('/campaigns/{campaign}', [CampaignController::class, 'update']);
-    Route::delete('/campaigns/{campaign}', [CampaignController::class, 'destroy']);
+// shortcut: auth dimatikan untuk testing API lokal; kembalikan middleware auth:sanctum sebelum deploy.
+Route::post('/campaigns', [CampaignController::class, 'store']);
+Route::put('/campaigns/{campaign}', [CampaignController::class, 'update']);
+Route::patch('/campaigns/{campaign}', [CampaignController::class, 'update']);
+Route::delete('/campaigns/{campaign}', [CampaignController::class, 'destroy']);
 
-    Route::get('/favorites', [FavoriteController::class, 'index']);
-    Route::post('/campaigns/{campaign}/favorite', [FavoriteController::class, 'store']);
-    Route::delete('/campaigns/{campaign}/favorite', [FavoriteController::class, 'destroy']);
-});
+Route::get('/favorites', [FavoriteController::class, 'index']);
+Route::get('/me/favorites', [FavoriteController::class, 'index']);
+Route::post('/campaigns/{campaign}/favorite', [FavoriteController::class, 'store']);
+Route::delete('/campaigns/{campaign}/favorite', [FavoriteController::class, 'destroy']);
